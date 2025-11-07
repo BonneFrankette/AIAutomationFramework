@@ -9,7 +9,12 @@
       "Bash(set DATABASE_URL=postgresql://user:pass@localhost:5432/db)",
       "Bash(git init:*)",
       "Bash(git config:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit - AI Automation Framework (Phase 1 & 2)\n\nPhase 1 - Foundation:\n- Monorepo setup with pnpm workspaces\n- @ai-automation/shared: Core types and utilities\n- @ai-automation/llm: Multi-provider LLM abstraction (OpenAI, Anthropic, Ollama)\n- @ai-automation/backend: Express.js API with Prisma, Redis, JWT auth, WebSocket\n- Docker Compose: PostgreSQL, Redis, Ollama\n- Security: Rate limiting, JWT blacklist, XSS sanitization, bcrypt 12 rounds\n- Documentation: README, ARCHITECTURE, QUICKSTART\n\nPhase 2 - Test Modules:\n- @ai-automation/modules: E2E, API, Visual test generation & execution\n- E2E Module: Playwright with smart selectors and Page Objects\n- API Module: REST/GraphQL testing with comprehensive assertions\n- Visual Module: Screenshot comparison with pixelmatch\n- Unified Test Runner: Orchestration with dependencies, parallel execution\n- Backend Services: TestGenerator, TestExecution, Artifact management\n- WebSocket: Real-time execution updates\n- Database: TestPlan, TestCase, TestExecution, Artifact models\n\nFeatures:\n✅ Generate tests from natural language using LLM\n✅ Execute E2E, API, and Visual tests\n✅ Real-time execution tracking via WebSocket\n✅ Artifact collection (screenshots, videos, logs)\n✅ Retry logic and dependency management\n✅ Multi-browser support (Chromium, Firefox, WebKit)\n✅ Production-ready security (92/100 score)\n\nTech Stack:\n- TypeScript, Node.js, Express.js\n- Playwright, Axios, Pixelmatch\n- Prisma, PostgreSQL, Redis\n- Socket.io, JWT, Bcrypt\n- OpenAI GPT-4o, Anthropic Claude 3.5, Ollama\n\n🤖 Generated with Claude Code\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(gh auth:*)",
+      "Bash(git branch:*)",
+      "Bash(gh repo create:*)",
+      "Bash(git push:*)"
     ],
     "deny": [],
     "ask": []

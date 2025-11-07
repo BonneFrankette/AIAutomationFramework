@@ -5,6 +5,9 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue.svg)](https://www.typescriptlang.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-20+-green.svg)](https://nodejs.org/)
+[![Playwright](https://img.shields.io/badge/Playwright-1.40-45ba4b.svg)](https://playwright.dev/)
+[![Phase](https://img.shields.io/badge/Phase-2_Complete-success.svg)](./docs/phase2/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 
 ## 🚀 Vision
 
@@ -22,11 +25,13 @@ Transform test automation by combining AI-powered test generation, self-healing 
 - ✅ **Enterprise Security**: Rate limiting, JWT blacklist, XSS protection, strict validation
 - ✅ **Production Ready**: Timeouts, retry logic, graceful shutdown, comprehensive error handling
 
-### Phase 2 (Coming Soon) - Test Modules
-- 🔄 **E2E Web Testing**: Generate Playwright tests from natural language
-- 🔄 **API Testing**: Automated REST/GraphQL test generation
-- 🔄 **Visual Testing**: Screenshot comparison and regression detection
-- 🔄 **Unified Test Runner**: Execute all test types in parallel
+### Phase 2 (✅ Complete) - Test Modules
+- ✅ **E2E Web Testing**: Generate Playwright tests from natural language with smart selectors
+- ✅ **API Testing**: Automated REST/GraphQL test generation with comprehensive assertions
+- ✅ **Visual Testing**: Screenshot comparison and regression detection with pixelmatch
+- ✅ **Unified Test Runner**: Execute all test types with dependencies and parallel execution
+- ✅ **Artifact Management**: Screenshots, videos, and logs collection and storage
+- ✅ **Real-time Monitoring**: WebSocket-based live execution updates
 
 ### Phase 3 (Roadmap) - Advanced Features
 - 📋 **Auto-Healing**: Automatically fix broken tests
@@ -141,6 +146,25 @@ DEFAULT_LLM_PROVIDER=openai
 DEFAULT_LLM_MODEL=gpt-4o
 OPENAI_API_KEY=your-api-key-here
 ```
+
+## 📚 Documentation
+
+### Phase 2 - Test Modules
+
+- **[Quick Start Guide](./docs/phase2/QUICKSTART.md)** - Get started in 5 minutes
+- **[E2E Testing Tutorial](./docs/phase2/TUTORIAL_E2E.md)** - Complete guide to browser automation
+- **[API Testing Tutorial](./docs/phase2/TUTORIAL_API.md)** - REST/GraphQL testing guide
+- **[Visual Testing Tutorial](./docs/phase2/TUTORIAL_VISUAL.md)** - Screenshot comparison guide
+- **[FAQ](./docs/phase2/FAQ.md)** - Frequently asked questions
+- **[Troubleshooting](./docs/phase2/TROUBLESHOOTING.md)** - Common issues and solutions
+
+### General
+
+- **[Architecture Guide](./ARCHITECTURE.md)** - System architecture overview
+- **[Contributing Guide](./CONTRIBUTING.md)** - How to contribute
+- **[Implementation Summary](./IMPLEMENTATION_SUMMARY.md)** - Phase 1 technical details
+- **[Phase 2 Implementation](./PHASE_2_IMPLEMENTATION.md)** - Phase 2 technical details
+- **[Security Fixes](./SECURITY_FIXES_REPORT.md)** - Security improvements (Phase 1.5)
 
 ## 📁 Project Structure
 
