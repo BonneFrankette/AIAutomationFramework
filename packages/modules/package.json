@@ -1,0 +1,35 @@
+{
+  "name": "@ai-automation/modules",
+  "version": "0.1.0",
+  "description": "Test generation and execution modules (E2E, API, Visual)",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-automation/llm": "workspace:*",
+    "@ai-automation/shared": "workspace:*",
+    "@playwright/test": "^1.40.0",
+    "axios": "^1.6.2",
+    "pixelmatch": "^7.1.0",
+    "playwright": "^1.40.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/pixelmatch": "^5.2.6",
+    "@types/pngjs": "^6.0.5"
+  },
+  "keywords": [
+    "testing",
+    "e2e",
+    "api",
+    "visual",
+    "playwright"
+  ],
+  "license": "MIT"
+}

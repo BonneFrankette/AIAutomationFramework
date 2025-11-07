@@ -1,0 +1,149 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      String   @default("qa")
+  avatar    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projects      Project[]
+  testPlans     TestPlan[]
+  testExecutions TestExecution[]
+
+  @@index([role])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  repository  String?
+  framework   String?
+  language    String?
+  settings    Json     @default("{}")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  createdBy   String
+
+  creator   User       @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+  testPlans TestPlan[]
+
+  @@index([createdBy, updatedAt])
+  @@index([createdBy])
+  @@map("projects")
+}
+
+model TestPlan {
+  id                      String   @id @default(uuid())
+  projectId               String
+  name                    String
+  description             String?
+  type                    String
+  naturalLanguageSteps    String   @default("") @db.Text
+  code                    String?  @db.Text
+  config                  Json     @default("{}")
+  status                  String   @default("draft")
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+  createdBy               String
+
+  project        Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  creator        User            @relation(fields: [createdBy], references: [id])
+  executions     TestExecution[]
+  testCases      TestCase[]
+
+  @@index([projectId, status])
+  @@index([createdBy])
+  @@index([type])
+  @@index([status])
+  @@map("test_plans")
+}
+
+model TestExecution {
+  id              String    @id @default(uuid())
+  testPlanId      String
+  status          String    @default("pending")
+  startedAt       DateTime  @default(now())
+  completedAt     DateTime?
+  duration        Int?
+  error           String?   @db.Text
+  stackTrace      String?   @db.Text
+  results         Json      @default("[]")
+  summary         Json?
+  artifacts       Json      @default("{}")
+  config          Json?
+  healingAttempts Json      @default("[]")
+  createdAt       DateTime  @default(now())
+  createdBy       String
+
+  testPlan      TestPlan   @relation(fields: [testPlanId], references: [id], onDelete: Cascade)
+  executor      User       @relation(fields: [createdBy], references: [id])
+  artifactFiles Artifact[]
+
+  @@index([testPlanId, status])
+  @@index([createdBy])
+  @@index([startedAt])
+  @@index([status])
+  @@map("test_executions")
+}
+
+model TestCase {
+  id          String   @id @default(uuid())
+  testPlanId  String
+  name        String
+  description String   @default("")
+  config      Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  testPlan TestPlan @relation(fields: [testPlanId], references: [id], onDelete: Cascade)
+
+  @@index([testPlanId])
+  @@map("test_cases")
+}
+
+model Artifact {
+  id          String   @id @default(uuid())
+  executionId String
+  type        String
+  fileName    String
+  path        String
+  size        Int
+  metadata    Json     @default("{}")
+  createdAt   DateTime @default(now())
+
+  execution TestExecution @relation(fields: [executionId], references: [id], onDelete: Cascade)
+
+  @@index([executionId])
+  @@index([createdAt])
+  @@map("artifacts")
+}
+
+model CachedLLMResponse {
+  id             String   @id @default(uuid())
+  cacheKey       String   @unique
+  request        Json
+  response       Json
+  provider       String
+  model          String
+  tokenCount     Int?
+  createdAt      DateTime @default(now())
+  expiresAt      DateTime
+
+  @@index([expiresAt])
+  @@index([provider, model])
+  @@map("cached_llm_responses")
+}
